@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>সুফি কিতাবসমূহ | আউলিয়ায়ে কেরাম</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #065f46;
+      --primary-dark: #064e3b;
+      --primary-light: #ecfdf5;
+      --accent: #b45309;
+      --accent-light: #fef3c7;
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --shadow: 0 10px 25px -5px rgba(6, 95, 70, 0.08), 0 4px 10px -2px rgba(0, 0, 0, 0.04);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.85rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--primary-dark);
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 { font-family: 'Noto Serif Bengali', serif; font-size: 1.15rem; line-height: 1.2; }
+    .brand-text span { font-size: 0.78rem; color: var(--muted); display: block; }
+
+    nav.desktop-nav { display: flex; align-items: center; gap: 0.75rem; }
+
+    nav.desktop-nav a,
+    nav.desktop-nav button {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.95rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      padding: 0.45rem 0.8rem;
+      border-radius: 10px;
+    }
+
+    nav.desktop-nav a.active-link { background: var(--primary-light); color: var(--primary-dark); font-weight: 600; }
+    .btn-primary { background: var(--primary) !important; color: #fff !important; font-weight: 600 !important; }
+
+    .menu-toggle {
+      display: none;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid #a7f3d0;
+      border-radius: 10px;
+      width: 42px;
+      height: 42px;
+      font-size: 1.35rem;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      padding: 0.75rem 1.2rem 1.2rem;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      gap: 0.5rem;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a,
+    .mobile-menu button {
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text);
+      background: #f8fafc;
+      border: none;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #064e3b 0%, #065f46 55%, #047857 100%);
+      color: #fff;
+      padding: clamp(2.2rem, 5vw, 3.8rem) 1.2rem;
+      text-align: center;
+    }
+
+    .hero h2 { font-family: 'Noto Serif Bengali', serif; font-size: clamp(1.7rem, 4.5vw, 2.5rem); margin-bottom: 0.65rem; }
+    .hero p { color: #d1fae5; max-width: 620px; margin: 0 auto 1.5rem; font-size: clamp(0.95rem, 2.2vw, 1.08rem); }
+
+    .search-box { max-width: 560px; margin: 0 auto; position: relative; }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.9rem 1.1rem 0.9rem 2.9rem;
+      border-radius: 14px;
+      border: 2px solid transparent;
+      font-family: inherit;
+      font-size: 1rem;
+      outline: none;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+    }
+
+    .search-icon { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--muted); }
+
+    main { max-width: 1180px; margin: 0 auto; padding: 1.8rem 1.2rem 4rem; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      min-height: 40px;
+    }
+
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .manage-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+
+    .manage-toggle {
+      background: #fffbeb;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      padding: 0.45rem 0.95rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 40px;
+    }
+
+    .manage-toggle.on { background: #d97706; color: #fff; border-color: #d97706; }
+
+    .export-btn {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      padding: 0.45rem 0.95rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 40px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+      gap: 1.3rem;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.3rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.7rem; }
+
+    .badge {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #a7f3d0;
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .card h3 { font-family: 'Noto Serif Bengali', serif; font-size: 1.28rem; color: var(--primary-dark); margin-bottom: 0.25rem; }
+    .author { font-size: 0.92rem; color: var(--accent); font-weight: 600; margin-bottom: 0.65rem; }
+
+    .desc {
+      font-size: 0.95rem;
+      color: #334155;
+      margin-bottom: 1.15rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-actions { display: flex; gap: 0.55rem; flex-wrap: wrap; }
+
+    .btn-read {
+      flex: 1;
+      padding: 0.7rem 0.9rem;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #a7f3d0;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 42px;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .btn-pdf {
+      padding: 0.7rem 0.9rem;
+      background: var(--accent-light);
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .admin-actions {
+      display: none;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    body.manage-mode .admin-actions { display: flex; }
+
+    .btn-edit, .btn-del {
+      flex: 1;
+      padding: 0.5rem;
+      border-radius: 8px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 38px;
+    }
+
+    .btn-edit { background: #e0f2fe; color: #0369a1; }
+    .btn-del { background: #fee2e2; color: var(--danger); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 650px;
+      max-height: 90dvh;
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .modal-body { padding: 1.3rem; overflow-y: auto; }
+    .form-group { margin-bottom: 0.95rem; }
+    .form-group label { display: block; font-weight: 600; margin-bottom: 0.3rem; font-size: 0.93rem; }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      outline: none;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 0.85rem;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    footer { background: var(--primary-dark); color: #d1fae5; text-align: center; padding: 1.8rem 1.2rem; font-size: 0.9rem; }
+
+    @media (max-width: 768px) {
+      nav.desktop-nav { display: none; }
+      .menu-toggle { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">📚</div>
+        <div class="brand-text">
+          <h1>সুফি কিতাবসমূহ</h1>
+          <span>আধ্যাত্মিক গ্রন্থ ও সুফি বইয়ের সংগ্রহ</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav">
+        <a href="index.html">আউলিয়াগণের জীবনী</a>
+        <a href="books.html" class="active-link">সুফি কিতাবসমূহ</a>
+        <button class="btn-primary" onclick="openBookForm()">+ নতুন বই যোগ করুন</button>
+      </nav>
+
+      <button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="মেনু">☰</button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">আউলিয়াগণের জীবনী</a>
+      <a href="books.html" style="font-weight:600; color:var(--primary);">সুফি কিতাবসমূহ</a>
+      <button class="btn-primary" onclick="openBookForm(); toggleMobileMenu()">+ নতুন বই যোগ করুন</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h2>সুফি ও আধ্যাত্মিক কিতাবসমূহ</h2>
+    <p>আউলিয়ায়ে কেরাম ও সুফি সাধকদের রচিত কালজয়ী কিতাবসমূহ সম্পর্কে জানুন, পড়ুন এবং মোবাইল থেকেই নতুন বই সংরক্ষণ করুন।</p>
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="বইয়ের নাম বা লেখকের নাম লিখুন..." oninput="renderBooks()" />
+    </div>
+  </section>
+
+  <main>
+    <div class="toolbar">
+      <div class="chips">
+        <button class="chip active" data-cat="all" onclick="setCategory('all', this)">সকল কিতাব</button>
+        <button class="chip" data-cat="তাসাউফ ও আত্মশুদ্ধি" onclick="setCategory('তাসাউফ ও আত্মশুদ্ধি', this)">তাসাউফ ও আত্মশুদ্ধি</button>
+        <button class="chip" data-cat="আউলিয়াগণের জীবনী" onclick="setCategory('আউলিয়াগণের জীবনী', this)">জীবনীগ্রন্থ</button>
+        <button class="chip" data-cat="মসনবী ও কাব্য" onclick="setCategory('মসনবী ও কাব্য', this)">মসনবী ও কাব্য</button>
+      </div>
+
+      <div class="manage-bar">
+        <button class="manage-toggle" id="manageBtn" onclick="toggleManageMode()">⚙️ মোবাইল ম্যানেজ</button>
+        <button class="export-btn" onclick="openExportModal()">📤 কোড কপি</button>
+      </div>
+    </div>
+
+    <section class="grid" id="booksGrid"></section>
+  </main>
+
+  <footer>
+    <p><strong>আউলিয়ায়ে কেরাম — সুফি কিতাব লাইব্রেরি</strong></p>
+    <p style="margin-top:0.35rem;"><a href="index.html" style="color:#fef3c7;">আউলিয়াগণের জীবনী পেজে ফিরে যান</a></p>
+  </footer>
+
+  <div class="modal-backdrop" id="detailModal" onclick="backdropClose(event, 'detailModal')">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3 id="dTitle"></h3>
+          <p id="dAuthor" style="color:#d1fae5; font-size:0.9rem;"></p>
+        </div>
+        <button class="close-btn" onclick="closeModal('detailModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-bottom:0.8rem;"><span class="badge" id="dCategory"></span></p>
+        <p id="dDesc" style="margin-bottom:1.2rem; white-space: pre-line;"></p>
+        <div id="dLinkArea"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="formModal" onclick="backdropClose(event, 'formModal')">
+    <div class="modal" style="max-width: 550px;">
+      <div class="modal-header">
+        <div>
+          <h3 id="formHeading">নতুন সুফি বই যোগ করুন</h3>
+          <p style="color:#d1fae5; font-size:0.88rem;">মোবাইল থেকেই বইয়ের তথ্য সেভ ও ম্যানেজ করুন</p>
+        </div>
+        <button class="close-btn" onclick="closeModal('formModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="saveBook(event)">
+          <input type="hidden" id="editId" />
+          <div class="form-group">
+            <label>বইয়ের নাম *</label>
+            <input type="text" id="bTitle" required placeholder="যেমন: কশফুল মাহজুব" />
+          </div>
+          <div class="form-group">
+            <label>লেখক / আউলিয়ার নাম *</label>
+            <input type="text" id="bAuthor" required placeholder="যেমন: হযরত দাতা গঞ্জে বখশ (রহ.)" />
+          </div>
+          <div class="form-group">
+            <label>বিভাগ / ক্যাটাগরি *</label>
+            <select id="bCategory">
+              <option value="তাসাউফ ও আত্মশুদ্ধি">তাসাউফ ও আত্মশুদ্ধি</option>
+              <option value="আউলিয়াগণের জীবনী">আউলিয়াগণের জীবনী</option>
+              <option value="মসনবী ও কাব্য">মসনবী ও কাব্য</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>বইয়ের সংক্ষিপ্ত বিবরণ ও শিক্ষা *</label>
+            <textarea id="bDesc" rows="4" required placeholder="বইটিতে কী বিষয় আলোচনা করা হয়েছে লিখুন..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>PDF / অনলাইনে পড়ার লিংক (ঐচ্ছিক)</label>
+            <input type="url" id="bLink" placeholder="https://..." />
+          </div>
+          <button type="submit" class="submit-btn">বই সেভ করুন</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="exportModal" onclick="backdropClose(event, 'exportModal')">
+    <div class="modal" style="max-width: 600px;">
+      <div class="modal-header">
+        <div>
+          <h3>সবার জন্য পাবলিশ (কোড কপি)</h3>
+          <p style="color:#d1fae5; font-size:0.86rem;">আপনার যোগ করা নতুন বইগুলো সবাইকে দেখাতে এই কোড ব্যবহার করুন</p>
+        </div>
+        <button class="close-btn" onclick="closeModal('exportModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:0.92rem; margin-bottom:0.75rem;">নিচের কোডটি কপি করে GitHub-এর <code>books.html</code> ফাইলে <code>defaultBooks = [...]</code> অংশে বসিয়ে দিলে সব ভিজিটর আপনার যোগ করা বইগুলো দেখতে পাবেন:</p>
+        <textarea id="exportBox" rows="8" readonly style="width:100%; padding:0.7rem; border-radius:10px; border:1px solid var(--border); font-family:monospace; font-size:0.85rem;"></textarea>
+        <button class="submit-btn" style="margin-top:0.8rem;" onclick="copyExportCode()">কোড কপি করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const defaultBooks = [
+      {
+        id: 101,
+        title: "কশফুল মাহজুব (Kashf al-Mahjub)",
+        author: "হযরত আলী ইবনে উসমান হুজভীরী / দাতা গঞ্জে বখশ (রহ.)",
+        category: "তাসাউফ ও আত্মশুদ্ধি",
+        desc: "ফার্সি ভাষায় রচিত তাসাউফ বা সুফিবাদের অন্যতম প্রাচীন ও প্রামাণ্য গ্রন্থ। এতে সুফি সাধনার মূলনীতি, তাওয়াক্কুল, আদব ও প্রখ্যাত আউলিয়াগণের পরিচয় অত্যন্ত সুন্দরভাবে আলোচিত হয়েছে।",
+        link: ""
+      },
+      {
+        id: 102,
+        title: "তাযকিরাতুল আউলিয়া",
+        author: "হযরত খাজা ফরিদউদ্দিন আত্তার (রহ.)",
+        category: "আউলিয়াগণের জীবনী",
+        desc: "ইসলামের ইতিহাসের শ্রেষ্ঠ আউলিয়া ও সুফি সাধকদের জীবনী ও বাণীর বিশ্ববিখ্যাত সংকলন। বহু মহান ওলীর ত্যাগ ও আধ্যাত্মিক ঘটনা এতে বর্ণিত হয়েছে।",
+        link: ""
+      },
+      {
+        id: 103,
+        title: "ফুতুহুল গাইব (অদৃশ্যের উন্মোচন)",
+        author: "হযরত আব্দুল কাদের জিলানী (রহ.)",
+        category: "তাসাউফ ও আত্মশুদ্ধি",
+        desc: "বড়পীর হযরত আব্দুল কাদের জিলানী (রহ.)-এর ৭৮টি আধ্যাত্মিক বয়ান ও নসিহতের সংকলন। দুনিয়ার মোহ ত্যাগ, আল্লাহর ওপর ভরসা ও আত্মশুদ্ধির পথ এতে তুলে ধরা হয়েছে।",
+        link: ""
+      },
+      {
+        id: 104,
+        title: "গুনিয়াতুত তালেবীন",
+        author: "হযরত আব্দুল কাদের জিলানী (রহ.)",
+        category: "তাসাউফ ও আত্মশুদ্ধি",
+        desc: "শরিয়ত ও তরিকতের সমন্বয়ে রচিত একটি পূর্ণাঙ্গ কিতাব। এতে ইসলামের মৌলিক আকিদা, ইবাদতের আদব ও নৈতিক চরিত্র গঠনের নিয়মাবলী আলোচনা করা হয়েছে।",
+        link: ""
+      },
+      {
+        id: 105,
+        title: "মসনবী শরীফ",
+        author: "মাওলানা জালালউদ্দিন রুমি (রহ.)",
+        category: "মসনবী ও কাব্য",
+        desc: "বিশ্বসাহিত্য ও সুফি দর্শনের অন্যতম শ্রেষ্ঠ কাব্যগ্রন্থ। রূপক গল্প ও কবিতার মাধ্যমে স্রষ্টার প্রেম ও মানবতার কল্যাণের গভীর শিক্ষা এতে দেওয়া হয়েছে।",
+        link: ""
+      },
+      {
+        id: 106,
+        title: "কিমিয়ায়ে সাআদাত (সৌভাগ্যের পরশমণি)",
+        author: "হযরত ইমাম গাযযালী (রহ.)",
+        category: "তাসাউফ ও আত্মশুদ্ধি",
+        desc: "আত্মপরিচয়, আল্লাহর পরিচয় এবং অন্তরের ব্যাধি দূর করে কীভাবে প্রকৃত সৌভাগ্য অর্জন করা যায়—তা এই অমূল্য গ্রন্থে সহজভাবে বর্ণনা করা হয়েছে।",
+        link: ""
+      }
+    ];
+
+    let books = JSON.parse(localStorage.getItem("awliya_sufi_books") || "null") || [...defaultBooks];
+    let activeCat = "all";
+
+    function esc(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function persistBooks() { localStorage.setItem("awliya_sufi_books", JSON.stringify(books)); }
+
+    function setCategory(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderBooks();
+    }
+
+    function toggleManageMode() {
+      document.body.classList.toggle("manage-mode");
+      const btn = document.getElementById("manageBtn");
+      const isOn = document.body.classList.contains("manage-mode");
+      btn.classList.toggle("on", isOn);
+      btn.textContent = isOn ? "✅ ম্যানেজ মোড চালু" : "⚙️ মোবাইল ম্যানেজ";
+    }
+
+    function renderBooks() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const grid = document.getElementById("booksGrid");
+
+      const list = books.filter(b => {
+        const matchCat = activeCat === "all" || b.category === activeCat;
+        const matchQ = !q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q) || b.desc.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:3rem; background:#fff; border-radius:16px; color:var(--muted);">কোনো বই পাওয়া যায়নি।</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(b => `
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="badge">${esc(b.category)}</span>
+              <span style="font-size:1.35rem;">📖</span>
+            </div>
+            <h3>${esc(b.title)}</h3>
+            <div class="author">✍️ ${esc(b.author)}</div>
+            <p class="desc">${esc(b.desc)}</p>
+          </div>
+          <div>
+            <div class="card-actions">
+              <button class="btn-read" onclick="openDetails(${b.id})">বিস্তারিত পড়ুন</button>
+              ${b.link ? `<a class="btn-pdf" href="${esc(b.link)}" target="_blank" rel="noopener">PDF / লিংক ↗</a>` : ""}
+            </div>
+            <div class="admin-actions">
+              <button class="btn-edit" onclick="openBookForm(${b.id})">✏️ এডিট</button>
+              <button class="btn-del" onclick="deleteBook(${b.id})">🗑️ ডিলিট</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openDetails(id) {
+      const b = books.find(x => x.id === id);
+      if (!b) return;
+      document.getElementById("dTitle").textContent = b.title;
+      document.getElementById("dAuthor").textContent = b.author;
+      document.getElementById("dCategory").textContent = b.category;
+      document.getElementById("dDesc").textContent = b.desc;
+      document.getElementById("dLinkArea").innerHTML = b.link
+        ? `<a class="btn-pdf" style="width:100%;" href="${esc(b.link)}" target="_blank" rel="noopener">বইটি পড়ুন / PDF ডাউনলোড করুন ↗</a>`
+        : `<p style="font-size:0.88rem; color:var(--muted);">এই বইয়ের সাথে কোনো PDF লিংক যুক্ত করা হয়নি।</p>`;
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function openBookForm(editId = null) {
+      const heading = document.getElementById("formHeading");
+      if (editId) {
+        const b = books.find(x => x.id === editId);
+        if (!b) return;
+        heading.textContent = "বইয়ের তথ্য পরিবর্তন (Edit)";
+        document.getElementById("editId").value = b.id;
+        document.getElementById("bTitle").value = b.title;
+        document.getElementById("bAuthor").value = b.author;
+        document.getElementById("bCategory").value = b.category;
+        document.getElementById("bDesc").value = b.desc;
+        document.getElementById("bLink").value = b.link || "";
+      } else {
+        heading.textContent = "নতুন সুফি বই যোগ করুন";
+        document.getElementById("editId").value = "";
+        document.getElementById("bTitle").value = "";
+        document.getElementById("bAuthor").value = "";
+        document.getElementById("bDesc").value = "";
+        document.getElementById("bLink").value = "";
+      }
+      document.getElementById("formModal").classList.add("open");
+    }
+
+    function saveBook(e) {
+      e.preventDefault();
+      const editId = Number(document.getElementById("editId").value);
+      const entry = {
+        id: editId || Date.now(),
+        title: document.getElementById("bTitle").value.trim(),
+        author: document.getElementById("bAuthor").value.trim(),
+        category: document.getElementById("bCategory").value,
+        desc: document.getElementById("bDesc").value.trim(),
+        link: document.getElementById("bLink").value.trim()
+      };
+
+      if (editId) {
+        books = books.map(b => (b.id === editId ? entry : b));
+      } else {
+        books.unshift(entry);
+      }
+
+      persistBooks();
+      closeModal("formModal");
+      renderBooks();
+    }
+
+    function deleteBook(id) {
+      if (confirm("আপনি কি নিশ্চিতভাবে এই বইটি মুছে ফেলতে চান?")) {
+        books = books.filter(b => b.id !== id);
+        persistBooks();
+        renderBooks();
+      }
+    }
+
+    function openExportModal() {
+      document.getElementById("exportBox").value = "const defaultBooks = " + JSON.stringify(books, null, 2) + ";";
+      document.getElementById("exportModal").classList.add("open");
+    }
+
+    function copyExportCode() {
+      const box = document.getElementById("exportBox");
+      box.select();
+      navigator.clipboard?.writeText(box.value);
+      alert("কোড কপি হয়েছে!");
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    function backdropClose(e, id) { if (e.target.id === id) closeModal(id); }
+    function toggleMobileMenu() { document.getElementById("mobileMenu").classList.toggle("open"); }
+
+    renderBooks();
+  </script>
+</body>
+</html>
