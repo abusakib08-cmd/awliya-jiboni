@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>আউলিয়ায়ে কেরাম | আউলিয়াগণের জীবন ও আদর্শ</title>
+
+  <!-- Bangla Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #065f46;
+      --primary-dark: #064e3b;
+      --primary-light: #ecfdf5;
+      --accent: #b45309;
+      --accent-light: #fef3c7;
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(6, 95, 70, 0.08), 0 4px 10px -2px rgba(0, 0, 0, 0.04);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.85rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--primary-dark);
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      box-shadow: 0 4px 10px rgba(6, 95, 70, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 1.2rem;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    .brand-text span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    nav.desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    nav.desktop-nav a,
+    nav.desktop-nav button.nav-btn {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.98rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      padding: 0.4rem 0.6rem;
+      border-radius: 8px;
+      transition: 0.2s;
+    }
+
+    nav.desktop-nav a:hover,
+    nav.desktop-nav button.nav-btn:hover {
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .btn-add-primary {
+      background: var(--primary) !important;
+      color: #fff !important;
+      padding: 0.5rem 1rem !important;
+      border-radius: 10px !important;
+      font-weight: 600 !important;
+    }
+
+    .btn-add-primary:hover {
+      background: var(--primary-dark) !important;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid #a7f3d0;
+      border-radius: 10px;
+      width: 42px;
+      height: 42px;
+      font-size: 1.35rem;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Mobile Drawer */
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      padding: 0.75rem 1.2rem 1.2rem;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      gap: 0.5rem;
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a,
+    .mobile-menu button {
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text);
+      background: #f8fafc;
+      border: none;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, #064e3b 0%, #065f46 55%, #047857 100%);
+      color: #fff;
+      padding: clamp(2.5rem, 6vw, 4.5rem) 1.2rem;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.08;
+      background-image: radial-gradient(#ffffff 1.5px, transparent 1.5px), radial-gradient(#ffffff 1.5px, #064e3b 1.5px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .bismillah {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      margin-bottom: 1rem;
+      color: #fef3c7;
+    }
+
+    .hero h2 {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: clamp(1.75rem, 4.5vw, 2.75rem);
+      line-height: 1.3;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero p {
+      font-size: clamp(0.98rem, 2.2vw, 1.12rem);
+      color: #d1fae5;
+      max-width: 630px;
+      margin: 0 auto 1.75rem;
+    }
+
+    /* Search Box */
+    .search-box {
+      max-width: 560px;
+      margin: 0 auto;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.95rem 1.2rem 0.95rem 3rem;
+      border-radius: 14px;
+      border: 2px solid transparent;
+      font-family: inherit;
+      font-size: 1rem;
+      outline: none;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+      transition: 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: #fbbf24;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 1rem;
+      color: var(--muted);
+      font-size: 1.15rem;
+      pointer-events: none;
+    }
+
+    /* Main Content */
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 2rem 1.2rem 4rem;
+    }
+
+    /* Quote Banner */
+    .quote-banner {
+      background: linear-gradient(to right, #fffbeb, #fef3c7);
+      border-left: 5px solid var(--accent);
+      border-radius: 14px;
+      padding: 1.1rem 1.35rem;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .quote-banner p {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 1.05rem;
+      color: #78350f;
+      font-weight: 500;
+    }
+
+    .quote-banner span {
+      font-size: 0.88rem;
+      color: #92400e;
+      font-weight: 600;
+    }
+
+    /* Filter Chips */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s;
+      min-height: 40px;
+    }
+
+    .chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(6, 95, 70, 0.2);
+    }
+
+    .count-badge {
+      font-size: 0.92rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Biography Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+      gap: 1.35rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 32px -8px rgba(6, 95, 70, 0.14);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid #a7f3d0;
+    }
+
+    .fav-btn {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: var(--muted);
+      transition: 0.2s;
+      flex-shrink: 0;
+    }
+
+    .fav-btn.saved {
+      background: #fef3c7;
+      border-color: #fcd34d;
+      color: #d97706;
+    }
+
+    .card h3 {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 1.32rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.25rem;
+      line-height: 1.35;
+    }
+
+    .card-subtitle {
+      font-size: 0.9rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .meta-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .card-excerpt {
+      font-size: 0.96rem;
+      color: #334155;
+      margin-bottom: 1.2rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .read-btn {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #a7f3d0;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      min-height: 44px;
+    }
+
+    .read-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem 1.2rem;
+      background: #fff;
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+      color: var(--muted);
+    }
+
+    /* About / Info Section */
+    .info-section {
+      margin-top: 3.5rem;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      box-shadow: var(--shadow);
+    }
+
+    .info-section h2 {
+      font-family: 'Noto Serif Bengali', serif;
+      color: var(--primary-dark);
+      margin-bottom: 0.75rem;
+      font-size: 1.5rem;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: 1.2rem;
+      margin-top: 1.25rem;
+    }
+
+    .info-box {
+      background: var(--bg);
+      padding: 1.1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .info-box h4 {
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 760px;
+      max-height: 90dvh;
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+      animation: popIn 0.2s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 1.2rem 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .modal-header h3 {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: clamp(1.25rem, 3vw, 1.65rem);
+      line-height: 1.3;
+    }
+
+    .modal-header p {
+      font-size: 0.9rem;
+      color: #d1fae5;
+      margin-top: 0.2rem;
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      font-size: 1.3rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .modal-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.7rem 1.4rem;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .font-controls {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .font-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 0.3rem 0.65rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-family: inherit;
+    }
+
+    .modal-body {
+      padding: 1.4rem;
+      overflow-y: auto;
+      font-size: 1.04rem;
+    }
+
+    .bio-facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+      background: var(--primary-light);
+      border: 1px solid #a7f3d0;
+      padding: 1rem;
+      border-radius: 14px;
+      margin-bottom: 1.3rem;
+      font-size: 0.92rem;
+    }
+
+    .bio-facts div strong {
+      display: block;
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+    }
+
+    .bio-content p {
+      margin-bottom: 1rem;
+      text-align: justify;
+    }
+
+    .bio-quote {
+      background: #fffbeb;
+      border-left: 4px solid var(--accent);
+      padding: 0.9rem 1.1rem;
+      border-radius: 10px;
+      margin-top: 1.2rem;
+      color: #78350f;
+      font-style: italic;
+    }
+
+    /* Form inside Add Modal */
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      font-size: 0.94rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 0.85rem;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    footer {
+      background: var(--primary-dark);
+      color: #d1fae5;
+      text-align: center;
+      padding: 2rem 1.2rem;
+      font-size: 0.92rem;
+    }
+
+    footer strong {
+      color: #fff;
+    }
+
+    /* Responsive Media Queries */
+    @media (max-width: 768px) {
+      nav.desktop-nav {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .modal {
+        max-height: 94dvh;
+        border-radius: 16px;
+      }
+
+      .modal-body {
+        padding: 1.1rem;
+      }
+
+      .bio-content p {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-icon">☪</div>
+        <div class="brand-text">
+          <h1>আউলিয়ায়ে কেরাম</h1>
+          <span>আল্লাহর ওলীগণের জীবনী ও আদর্শ</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav">
+        <a href="#biographies">জীবনীসমূহ</a>
+        <button class="nav-btn" onclick="filterFavorites()">পছন্দের তালিকা (<span id="favCountNav">0</span>)</button>
+        <a href="#about">আমাদের উদ্দেশ্য</a>
+        <button class="nav-btn btn-add-primary" onclick="openAddModal()">+ জীবনী যোগ করুন</button>
+      </nav>
+
+      <button class="menu-toggle" aria-label="মেনু" onclick="toggleMobileMenu()">☰</button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#biographies" onclick="toggleMobileMenu()">জীবনীসমূহ</a>
+      <button onclick="filterFavorites(); toggleMobileMenu()">পছন্দের তালিকা (<span id="favCountMobile">0</span>)</button>
+      <a href="#about" onclick="toggleMobileMenu()">আমাদের উদ্দেশ্য</a>
+      <button class="btn-add-primary" onclick="openAddModal(); toggleMobileMenu()">+ নতুন জীবনী যোগ করুন</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <h2>আউলিয়ায়ে কেরামের পবিত্র জীবনী</h2>
+      <p>ইতিহাসের বিখ্যাত ওলী-আউলিয়া, সুফি সাধক ও ইসলাম প্রচারকদের জীবন, ত্যাগ, আধ্যাত্মিক শিক্ষা ও মানবসেবার উজ্জ্বল দৃষ্টান্ত পড়ুন।</p>
+
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="নাম, অঞ্চল বা তরিকা দিয়ে খুঁজুন (যেমন: শাহজালাল, সিলেট)..." oninput="renderCards()" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main id="biographies">
+    <div class="quote-banner">
+      <p>“জেনে রাখো! নিশ্চয়ই আল্লাহর ওলীগণের কোনো ভয় নেই এবং তাঁরা চিন্তিতও হবেন না।”</p>
+      <span>— সূরা ইউনুস, আয়াত: ৬২</span>
+    </div>
+
+    <div class="filter-bar">
+      <div class="chips" id="filterChips">
+        <button class="chip active" data-filter="all" onclick="setCategory('all', this)">সকল</button>
+        <button class="chip" data-filter="বাংলাদেশ" onclick="setCategory('বাংলাদেশ', this)">বাংলার আউলিয়া</button>
+        <button class="chip" data-filter="উপমহাদেশ" onclick="setCategory('উপমহাদেশ', this)">উপমহাদেশ</button>
+        <button class="chip" data-filter="বিশ্বখ্যাত" onclick="setCategory('বিশ্বখ্যাত', this)">বিশ্বখ্যাত আউলিয়া</button>
+      </div>
+      <div class="count-badge" id="resultCount">মোট ৬টি জীবনী</div>
+    </div>
+
+    <section class="grid" id="cardsGrid"></section>
+
+    <!-- About Section -->
+    <section class="info-section" id="about">
+      <h2>এই ওয়েবসাইটের উদ্দেশ্য</h2>
+      <p>আল্লাহর নেক বান্দা বা আউলিয়ায়ে কেরামদের জীবনী আমাদের ঈমান মজবুত করে, চরিত্র গঠন করে এবং বিনয়, তাকওয়া ও মানবসেবার শিক্ষা দেয়। এই ওয়েবসাইটটি যেকোনো মোবাইল ও কম্পিউটারে সহজে পড়ার উপযোগী করে তৈরি করা হয়েছে।</p>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <h4>📖 সহজ পাঠযোগ্য</h4>
+          <p>মোবাইলে পড়ার সুবিধার্থে লেখার আকার বড় বা ছোট করার সুবিধা রয়েছে।</p>
+        </div>
+        <div class="info-box">
+          <h4>⭐ পছন্দের তালিকা</h4>
+          <p>প্রিয় জীবনীগুলো তারকা চিহ্নে ক্লিক করে সংরক্ষণ করে রাখতে পারবেন।</p>
+        </div>
+        <div class="info-box">
+          <h4>✍️ নতুন জীবনী যুক্ত</h4>
+          <p>আপনি নিজেও "+ জীবনী যোগ করুন" বাটনের মাধ্যমে নতুন আউলিয়ার জীবনী যোগ করতে পারবেন।</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>আউলিয়ায়ে কেরাম</strong> — আধ্যাত্মিক জ্ঞান ও জীবনাদর্শের ডিজিটাল সংকলন</p>
+    <p style="margin-top: 0.4rem; opacity: 0.85;">তৈরি হয়েছে মোবাইল-বান্ধব ওয়েব ডিজাইনে</p>
+  </footer>
+
+  <!-- Biography Reader Modal -->
+  <div class="modal-backdrop" id="bioModal" onclick="backdropClose(event, 'bioModal')">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalName"></h3>
+          <p id="modalTitle"></p>
+        </div>
+        <button class="close-btn" onclick="closeModal('bioModal')" aria-label="বন্ধ করুন">✕</button>
+      </div>
+
+      <div class="modal-toolbar">
+        <span id="modalRegionBadge" class="badge"></span>
+        <div class="font-controls">
+          <span style="font-size:0.85rem; color:var(--muted);">লেখার সাইজ:</span>
+          <button class="font-btn" onclick="changeFontSize(-1)">A-</button>
+          <button class="font-btn" onclick="changeFontSize(1)">A+</button>
+        </div>
+      </div>
+
+      <div class="modal-body" id="modalBodyText">
+        <div class="bio-facts" id="modalFacts"></div>
+        <div class="bio-content" id="modalContent"></div>
+        <div class="bio-quote" id="modalQuote"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add New Biography Modal -->
+  <div class="modal-backdrop" id="addModal" onclick="backdropClose(event, 'addModal')">
+    <div class="modal" style="max-width: 580px;">
+      <div class="modal-header">
+        <div>
+          <h3>নতুন জীবনী যোগ করুন</h3>
+          <p>নতুন কোনো আউলিয়ার জীবনী সংরক্ষণ করুন</p>
+        </div>
+        <button class="close-btn" onclick="closeModal('addModal')" aria-label="বন্ধ করুন">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <form id="addBioForm" onsubmit="saveNewBiography(event)">
+          <div class="form-group">
+            <label>আউলিয়ার নাম *</label>
+            <input type="text" id="newName" required placeholder="যেমন: হযরত বায়েজিদ বোস্তামী (রহ.)" />
+          </div>
+          <div class="form-group">
+            <label>উপাধি / পরিচিতি *</label>
+            <input type="text" id="newTitle" required placeholder="যেমন: সুলতানুল আরেফীন" />
+          </div>
+          <div class="form-group">
+            <label>অঞ্চল / বিভাগ *</label>
+            <select id="newCategory">
+              <option value="বাংলাদেশ">বাংলার আউলিয়া</option>
+              <option value="উপমহাদেশ">উপমহাদেশ</option>
+              <option value="বিশ্বখ্যাত">বিশ্বখ্যাত আউলিয়া</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>জীবনকাল (জন্ম - ওফাত)</label>
+            <input type="text" id="newEra" placeholder="যেমন: ৮০৪ - ৮৭৪ খ্রিষ্টাব্দ" />
+          </div>
+          <div class="form-group">
+            <label>মাজার শরীফ / অবস্থান</label>
+            <input type="text" id="newLocation" placeholder="যেমন: বোস্তাম, ইরান / চট্টগ্রাম" />
+          </div>
+          <div class="form-group">
+            <label>তরিকা / সিলসিলা</label>
+            <input type="text" id="newTariqa" placeholder="যেমন: কাদেরিয়া / চিশতিয়া / তৈফুরিয়া" />
+          </div>
+          <div class="form-group">
+            <label>বিস্তারিত জীবনী *</label>
+            <textarea id="newBio" rows="5" required placeholder="তাঁর জন্ম, শিক্ষা, ইসলাম প্রচার ও আদর্শ সম্পর্কে লিখুন..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>তাঁর একটি বাণী / শিক্ষা (ঐচ্ছিক)</label>
+            <input type="text" id="newQuote" placeholder="তাঁর উল্লেখযোগ্য কোনো উপদেশ..." />
+          </div>
+          <button type="submit" class="submit-btn">জীবনী সংরক্ষণ করুন</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // প্রাথমিক আউলিয়াগণের তথ্য
+    const defaultBiographies = [
+      {
+        id: 1,
+        name: "হযরত আব্দুল কাদের জিলানী (রহ.)",
+        title: "বড়পীর, গাউসুল আজম ও সুলতানুল আউলিয়া",
+        category: "বিশ্বখ্যাত",
+        era: "১০৭৮ – ১১৬৬ খ্রিষ্টাব্দ",
+        location: "বাগদাদ, ইরাক",
+        tariqa: "কাদেরিয়া তরিকা (প্রতিষ্ঠাতা)",
+        excerpt: "ইসলামের ইতিহাসে অন্যতম শ্রেষ্ঠ আধ্যাত্মিক ব্যক্তিত্ব, হাম্বলী মাজহাবের প্রখ্যাত ফকীহ ও কাদেরিয়া তরিকার প্রতিষ্ঠাতা।",
+        paragraphs: [
+          "হযরত শায়েখ আব্দুল কাদের জিলানী (রহ.) ৪৭০ হিজরির ১ রমজান (১০৭৮ খ্রিষ্টাব্দ) বর্তমান ইরানের জিলান নামক স্থানে জন্মগ্রহণ করেন। তাঁর পিতার নাম আবু সালেহ মুসা জঙ্গী এবং মাতার নাম উম্মুল খায়ের ফাতেমা। পিতা ও মাতা উভয়ের দিক থেকেই তিনি রাসূলুল্লাহ (সা.)-এর বংশধর ছিলেন।",
+          "মাত্র ১৮ বছর বয়সে উচ্চশিক্ষা লাভের উদ্দেশ্যে তিনি বাগদাদে গমন করেন। মা তাঁকে বিদায় দেওয়ার সময় সর্বদা সত্য কথা বলার ওয়াদা নিয়েছিলেন, যা তাঁর জীবনের এক বিখ্যাত ঘটনায় ডাকাত দলের সর্দারকেও তওবা করতে উদ্বুদ্ধ করেছিল।",
+          "বাগদাদে তিনি কুরআন, হাদিস, ফিকহ ও তাফসির শাস্ত্রে অগাধ পাণ্ডিত্য অর্জন করেন। পরবর্তীতে দীর্ঘ আধ্যাত্মিক সাধনার পর তিনি বাগদাদে ওয়াজ ও তাসাউফের শিক্ষা প্রদান শুরু করেন। তাঁর মজলিসে হাজার হাজার মানুষ উপস্থিত হয়ে ইসলাম ও আত্মশুদ্ধির পথ খুঁজে পেতেন। ৫৬১ হিজরিতে (১১৬৬ খ্রি.) বাগদাদে তিনি ইন্তেকাল করেন।"
+        ],
+        quote: "সত্যবাদিতা অবলম্বন করো, যদিও তা তোমার জন্য ক্ষতিকর মনে হয়; কারণ সত্য সর্বদা মুক্তি দেয়।"
+      },
+      {
+        id: 2,
+        name: "হযরত খাজা মঈনউদ্দিন চিশতী (রহ.)",
+        title: "গরীবে নেওয়াজ ও সুলতানুল হিন্দ",
+        category: "উপমহাদেশ",
+        era: "১১৪১ – ১২৩৬ খ্রিষ্টাব্দ",
+        location: "আজমির শরীফ, ভারত",
+        tariqa: "চিশতিয়া তরিকা",
+        excerpt: "ভারতীয় উপমহাদেশে চিশতিয়া তরিকার প্রচারক এবং দরিদ্র ও অসহায় মানুষের প্রতি গভীর ভালোবাসার প্রতীক।",
+        paragraphs: [
+          "হযরত খাজা মঈনউদ্দিন হাসান চিশতী (রহ.) সিস্তান (বর্তমান ইরান-আফগানিস্তান সীমান্ত অঞ্চল) এলাকায় জন্মগ্রহণ করেন। শৈশবে পিতা-মাতাকে হারানোর পর পৈতৃক বাগানে কাজ করার সময় প্রখ্যাত দরবেশ ইব্রাহিম কুন্দুযীর সংস্পর্শে এসে তাঁর আধ্যাত্মিক জীবন বদলে যায়।",
+          "তিনি সমরকন্দ ও বুখারায় ইলম অর্জন করেন এবং হযরত খাজা উসমান হারুনী (রহ.)-এর নিকট বাইয়াত গ্রহণ করে দীর্ঘ ২০ বছর তাঁর খেদমতে থাকেন। এরপর মদিনা শরীফ জিয়ারত শেষে তিনি হিন্দুস্তানে ইসলাম প্রচারের জন্য আগমন করেন।",
+          "১১৯২ খ্রিষ্টাব্দের দিকে তিনি আজমিরে স্থায়ীভাবে বসবাস শুরু করেন। জাতি-ধর্ম নির্বিশেষে দরিদ্র ও অসহায় মানুষের সেবা, বিনয়, লঙ্গরখানা পরিচালনা এবং ভালোবাসার মাধ্যমে তিনি কোটি মানুষের হৃদয় জয় করেন। আজও আজমির শরীফে তাঁর মাজার জিয়ারতে অসংখ্য মানুষ সমবেত হন।"
+        ],
+        quote: "সমস্ত ইবাদতের মধ্যে শ্রেষ্ঠ হলো—দুঃখী ও অসহায় মানুষের কষ্ট দূর করা এবং অভাবীকে অন্ন দান করা।"
+      },
+      {
+        id: 3,
+        name: "হযরত শাহজালাল মুজাররাদে ইয়েমেনী (রহ.)",
+        title: "শায়খুল মাশায়েখ ও সিলেটের ইসলাম প্রচারক",
+        category: "বাংলাদেশ",
+        era: "১২৭১ – ১৩৪৬ খ্রিষ্টাব্দ",
+        location: "দরগাহ মহল্লা, সিলেট, বাংলাদেশ",
+        tariqa: "সোহরাওয়ার্দিয়া ও জালালিয়া",
+        excerpt: "৩৬০ জন আউলিয়াকে সাথে নিয়ে ১৩০৩ খ্রিষ্টাব্দে সিলেট অঞ্চলে ইসলামের আলো ছড়িয়ে দেওয়া মহান সুফি সাধক।",
+        paragraphs: [
+          "হযরত শাহজালাল (রহ.) বাংলাদেশে ইসলাম প্রচারের ইতিহাসে এক উজ্জ্বল নক্ষত্র। শৈশবে পিতামাতাকে হারানোর পর তিনি তাঁর মামা প্রখ্যাত আলেম ও সুফি সাধক সৈয়দ আহমদ কবির সোহরাওয়ার্দী (রহ.)-এর তত্ত্বাবধানে লালিত-পালিত হন এবং আধ্যাত্মিক শিক্ষা লাভ করেন।",
+          "৭০৩ হিজরি মোতাবেক ১৩০৩ খ্রিষ্টাব্দে তিনি ৩৬০ জন সঙ্গী-সাথী নিয়ে সিলেটে আগমন করেন। অত্যাচারী রাজা গৌড় গোবিন্দের পরাজয়ের পর তাঁর নেতৃত্বে সিলেট ও তৎসংলগ্ন অঞ্চলে শান্তি ও ইসলামের আদর্শ প্রতিষ্ঠিত হয়।",
+          "সিলেট বিজয়ের পর তাঁর সঙ্গী আউলিয়াগণ বাংলার বিভিন্ন অঞ্চলে ছড়িয়ে পড়ে ইসলাম প্রচার করেন। বিখ্যাত পর্যটক ইবনে বতুতা ১৩৪৫ খ্রিষ্টাব্দে সিলেটে এসে হযরত শাহজালাল (রহ.)-এর সাথে সাক্ষাৎ করেন এবং তাঁর অনাড়ম্বর জীবন, রোজা ও ইবাদতের গভীর প্রশংসা করেন। ১৩৪৬ খ্রিষ্টাব্দে তিনি সিলেটেই ইন্তেকাল করেন।"
+        ],
+        quote: "দুনিয়ার মোহ ত্যাগ করে স্রষ্টার সন্তুষ্টি ও মানুষের কল্যাণে নিজেকে উৎসর্গ করাই প্রকৃত সাধনা।"
+      },
+      {
+        id: 4,
+        name: "হযরত শাহ পরাণ (রহ.)",
+        title: "সিলেটের প্রখ্যাত সুফি সাধক",
+        category: "বাংলাদেশ",
+        era: "ত্রয়োদশ – চতুর্দশ শতাব্দী",
+        location: "খাদিম নগর, সিলেট, বাংলাদেশ",
+        tariqa: "সোহরাওয়ার্দিয়া ও জালালিয়া",
+        excerpt: "হযরত শাহজালাল (রহ.)-এর ভাগ্নে ও অন্যতম প্রধান সঙ্গী, যিনি সিলেটের খাদিম নগরে খানকাহ স্থাপন করে ইসলাম প্রচার করেন।",
+        paragraphs: [
+          "হযরত শাহ পরাণ (রহ.) ছিলেন হযরত শাহজালাল (রহ.)-এর বোনের ছেলে। মাত্র ১১ বছর বয়সে তিনি পিতাকে হারান এবং পরবর্তীতে সৈয়দ আহমদ কবির (রহ.)-এর নিকট প্রাথমিক ধর্মীয় ও আধ্যাত্মিক শিক্ষা গ্রহণ করেন।",
+          "হযরত শাহজালাল (রহ.) যখন হিন্দুস্তান হয়ে বাংলায় আগমনের উদ্যোগ নেন, তখন শাহ পরাণ (রহ.) তাঁর মামার সঙ্গী হন এবং ১৩০৩ খ্রিষ্টাব্দের সিলেট বিজয়ে অংশগ্রহণ করেন।",
+          "পরবর্তীতে তিনি সিলেট শহর থেকে প্রায় ৭-৮ কিলোমিটার পূর্ব দিকে খাদিম নগর এলাকায় একটি টিলার ওপর খানকাহ প্রতিষ্ঠা করে আজীবন ইবাদত ও ইসলাম প্রচারে নিয়োজিত থাকেন। তাঁর বিনয়, আদব ও আধ্যাত্মিক প্রভাবে বহু মানুষ ইসলামের ছায়াতলে আসেন।"
+        ],
+        quote: "আদব বা বিনয়ই ইসলামের বৃক্ষকে হৃদয়ে স্থায়ীভাবে রোপণ করে।"
+      },
+      {
+        id: 5,
+        name: "হযরত খান জাহান আলী (রহ.)",
+        title: "উলুঘ খান-ই-আজম ও খলিফাতাবাদের প্রতিষ্ঠাতা",
+        category: "বাংলাদেশ",
+        era: "আনু. ১৩৭৫ – ১৪৫৯ খ্রিষ্টাব্দ",
+        location: "বাগেরহাট, খুলনা, বাংলাদেশ",
+        tariqa: "ইসলাম প্রচারক ও সুফি শাসক",
+        excerpt: "দক্ষিণবঙ্গের সুন্দরবন অঞ্চলের জঙ্গল পরিষ্কার করে মানুষের বসবাসের উপযোগী নগরী, ষাট গম্বুজ মসজিদ ও অসংখ্য দীঘি নির্মাতা মহান সাধক।",
+        paragraphs: [
+          "হযরত খান জাহান আলী (রহ.) ছিলেন একাধারে একজন মহান ওলী, সমাজসংস্কারক ও দক্ষ প্রশাসক। ১৫শ শতাব্দীর প্রথমার্ধে তিনি তাঁর সঙ্গী-সাথীদের নিয়ে দক্ষিণবঙ্গের যশোর, খুলনা ও বাগেরহাট অঞ্চলে আগমন করেন।",
+          "সুন্দরবনের দুর্গম বন-জঙ্গল পরিষ্কার করে তিনি ‘খলিফাতাবাদ’ নামে এক সমৃদ্ধ জনপদ গড়ে তোলেন। সাধারণ মানুষের সুপেয় পানির কষ্ট দূর করতে তিনি অসংখ্য দীঘি খনন করেন (যেমন—খানজাহান দীঘি, ঘোড়া দীঘি) এবং যাতায়াতের জন্য প্রশস্ত সড়ক নির্মাণ করেন।",
+          "ইসলাম প্রচার ও ইবাদতের জন্য তিনি ঐতিহাসিক ষাট গম্বুজ মসজিদসহ বহু মসজিদ নির্মাণ করেন, যা আজ বিশ্ব ঐতিহ্যের অংশ। ১৪৫৯ খ্রিষ্টাব্দে (৮৬৩ হিজরির ২৭ জিলহজ) তিনি বাগেরহাটে ইন্তেকাল করেন।"
+        ],
+        quote: "জনকল্যাণ, সুপেয় পানির ব্যবস্থা ও আল্লাহর ঘর নির্মাণের মাধ্যমে মানুষের সেবা করাই প্রকৃত নেতৃত্ব।"
+      },
+      {
+        id: 6,
+        name: "হযরত নিজামউদ্দিন আউলিয়া (রহ.)",
+        title: "মাহবুবে ইলাহী ও সুলতানুল মাশায়েখ",
+        category: "উপমহাদেশ",
+        era: "১২৩৮ – ১৩২৫ খ্রিষ্টাব্দ",
+        location: "নিজামউদ্দিন, দিল্লি, ভারত",
+        tariqa: "চিশতিয়া তরিকা",
+        excerpt: "চিশতিয়া তরিকার অন্যতম শ্রেষ্ঠ সুফি সাধক, যিনি ভালোবাসা, সহিষ্ণুতা ও মানবতার মাধ্যমে দিল্লিতে আধ্যাত্মিক বিপ্লব ঘটান।",
+        paragraphs: [
+          "হযরত সৈয়দ মুহাম্মদ নিজামউদ্দিন আউলিয়া (রহ.) ১২৩৮ খ্রিষ্টাব্দে ভারতের উত্তর প্রদেশের বদায়ুনে জন্মগ্রহণ করেন। মাত্র পাঁচ বছর বয়সে পিতাকে হারানোর পর তাঁর মা বিবি জুলেখা তাঁকে গভীর যত্নে লালন-পালন করেন এবং দিল্লিতে নিয়ে আসেন।",
+          "২০ বছর বয়সে তিনি আজোধনে (পাকপত্তন) গিয়ে হযরত বাবা ফরিদউদ্দিন গঞ্জেশকর (রহ.)-এর হাতে বাইয়াত গ্রহণ করেন এবং তাঁর খিলাফত লাভ করেন। পরবর্তীতে দিল্লির গিয়াসপুরে তিনি তাঁর খানকাহ প্রতিষ্ঠা করেন।",
+          "তাঁর খানকাহ সর্বদা ধনী-দরিদ্র সকল মানুষের জন্য উন্মুক্ত ছিল। প্রখ্যাত কবি আমির খসরু ও ইতিহাসবিদ জিয়াউদ্দিন বারানি তাঁর শিষ্য ও অনুরাগী ছিলেন। তিনি ক্ষমতা ও রাজদরবারের লোভ থেকে দূরে থেকে আল্লাহর প্রেম ও মানবসেবার বাণী প্রচার করে গেছেন। ১৩২৫ খ্রিষ্টাব্দে তিনি ইন্তেকাল করেন।"
+        ],
+        quote: "প্রত্যেক সম্প্রদায়েরই রয়েছে নিজস্ব পথ, ধর্ম ও কেবলা; কিন্তু প্রকৃত মুমিনের হৃদয়ে থাকে কেবল স্রষ্টা ও সৃষ্টির প্রতি ভালোবাসা।"
+      }
+    ];
+
+    // LocalStorage থেকে কাস্টম জীবনী ও ফেভারিট লোড
+    let customBios = JSON.parse(localStorage.getItem("awliya_custom_bios") || "[]");
+    let favorites = JSON.parse(localStorage.getItem("awliya_favorites") || "[]");
+    let allBios = [...defaultBiographies, ...customBios];
+
+    let currentCategory = "all";
+    let showOnlyFavorites = false;
+    let currentFontSize = 1.04;
+
+    function updateFavCounts() {
+      document.getElementById("favCountNav").textContent = favorites.length;
+      document.getElementById("favCountMobile").textContent = favorites.length;
+    }
+
+    function setCategory(category, btnEl) {
+      currentCategory = category;
+      showOnlyFavorites = false;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderCards();
+    }
+
+    function filterFavorites() {
+      showOnlyFavorites = !showOnlyFavorites;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      if (!showOnlyFavorites) {
+        document.querySelector('.chip[data-filter="all"]').classList.add("active");
+        currentCategory = "all";
+      }
+      renderCards();
+      document.getElementById("biographies").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function toggleFavorite(id, e) {
+      e.stopPropagation();
+      if (favorites.includes(id)) {
+        favorites = favorites.filter(item => item !== id);
+      } else {
+        favorites.push(id);
+      }
+      localStorage.setItem("awliya_favorites", JSON.stringify(favorites));
+      updateFavCounts();
+      renderCards();
+    }
+
+    function renderCards() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const grid = document.getElementById("cardsGrid");
+
+      const filtered = allBios.filter(item => {
+        const matchesCategory = currentCategory === "all" || item.category === currentCategory;
+        const matchesFav = !showOnlyFavorites || favorites.includes(item.id);
+        const matchesSearch =
+          !query ||
+          item.name.toLowerCase().includes(query) ||
+          item.title.toLowerCase().includes(query) ||
+          item.location.toLowerCase().includes(query) ||
+          item.tariqa.toLowerCase().includes(query);
+        return matchesCategory && matchesFav && matchesSearch;
+      });
+
+      const countText = showOnlyFavorites
+        ? `পছন্দের তালিকা (${filtered.length}টি)`
+        : `মোট ${filtered.length}টি জীবনী`;
+      document.getElementById("resultCount").textContent = countText;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <h3>কোনো জীবনী পাওয়া যায়নি</h3>
+            <p>অন্য কোনো নাম লিখে খুঁজুন অথবা ফিল্টার পরিবর্তন করুন।</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(bio => {
+        const isFav = favorites.includes(bio.id);
+        return `
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="badge">${bio.category}</span>
+                <button class="fav-btn ${isFav ? 'saved' : ''}" onclick="toggleFavorite(${bio.id}, event)" title="পছন্দের তালিকায় রাখুন">
+                  ${isFav ? '★' : '☆'}
+                </button>
+              </div>
+              <h3>${bio.name}</h3>
+              <div class="card-subtitle">${bio.title}</div>
+              <div class="meta-list">
+                <span>📅 ${bio.era}</span>
+                <span>📍 ${bio.location}</span>
+              </div>
+              <p class="card-excerpt">${bio.excerpt}</p>
+            </div>
+            <button class="read-btn" onclick="openBioModal(${bio.id})">বিস্তারিত জীবনী পড়ুন →</button>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openBioModal(id) {
+      const bio = allBios.find(b => b.id === id);
+      if (!bio) return;
+
+      document.getElementById("modalName").textContent = bio.name;
+      document.getElementById("modalTitle").textContent = bio.title;
+      document.getElementById("modalRegionBadge").textContent = bio.category;
+
+      document.getElementById("modalFacts").innerHTML = `
+        <div><strong>জীবনকাল</strong>${bio.era || "উল্লেখ নেই"}</div>
+        <div><strong>মাজার / অবস্থান</strong>${bio.location || "উল্লেখ নেই"}</div>
+        <div><strong>তরিকা / সিলসিলা</strong>${bio.tariqa || "উল্লেখ নেই"}</div>
+      `;
+
+      document.getElementById("modalContent").innerHTML = bio.paragraphs
+        .map(p => `<p>${p}</p>`)
+        .join("");
+
+      const quoteEl = document.getElementById("modalQuote");
+      if (bio.quote) {
+        quoteEl.style.display = "block";
+        quoteEl.innerHTML = `<strong>শিক্ষা ও বাণী:</strong> “${bio.quote}”`;
+      } else {
+        quoteEl.style.display = "none";
+      }
+
+      document.getElementById("bioModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function openAddModal() {
+      document.getElementById("addModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function backdropClose(event, modalId) {
+      if (event.target.id === modalId) {
+        closeModal(modalId);
+      }
+    }
+
+    function changeFontSize(step) {
+      currentFontSize = Math.min(1.4, Math.max(0.9, currentFontSize + step * 0.08));
+      document.getElementById("modalBodyText").style.fontSize = currentFontSize + "rem";
+    }
+
+    function saveNewBiography(e) {
+      e.preventDefault();
+      const name = document.getElementById("newName").value.trim();
+      const title = document.getElementById("newTitle").value.trim();
+      const category = document.getElementById("newCategory").value;
+      const era = document.getElementById("newEra").value.trim() || "ঐতিহাসিক তথ্য সংযোজিত";
+      const location = document.getElementById("newLocation").value.trim() || "উল্লেখ নেই";
+      const tariqa = document.getElementById("newTariqa").value.trim() || "সুফি সিলসিলা";
+      const rawBio = document.getElementById("newBio").value.trim();
+      const quote = document.getElementById("newQuote").value.trim();
+
+      const paragraphs = rawBio.split(/\n+/).filter(Boolean);
+      const newEntry = {
+        id: Date.now(),
+        name,
+        title,
+        category,
+        era,
+        location,
+        tariqa,
+        excerpt: paragraphs[0] || rawBio,
+        paragraphs,
+        quote
+      };
+
+      customBios.push(newEntry);
+      localStorage.setItem("awliya_custom_bios", JSON.stringify(customBios));
+      allBios = [...defaultBiographies, ...customBios];
+
+      document.getElementById("addBioForm").reset();
+      closeModal("addModal");
+      setCategory("all", document.querySelector('.chip[data-filter="all"]'));
+      alert("নতুন জীবনী সফলভাবে যুক্ত হয়েছে!");
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById("mobileMenu").classList.toggle("open");
+    }
+
+    // Initial load
+    updateFavCounts();
+    renderCards();
+  </script>
+</body>
+</html>
