@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>সুফি কিতাবসমূহ | আউলিয়ায়ে কেরাম</title>
+  <title>সুফি কিতাবসমূহ | আউলিয়ায়ে কেরাম</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -144,7 +144,7 @@
     }
 
     .hero h2 { font-family: 'Noto Serif Bengali', serif; font-size: clamp(1.7rem, 4.5vw, 2.5rem); margin-bottom: 0.65rem; }
-    .hero p { color: #d1fae5; max-width: 620px; margin: 0 auto 1.5rem; font-size: clamp(0.95rem, 2.2vw, 1.08rem); }
+    .hero p { color: #d1fae5; max-width: 650px; margin: 0 auto 1.5rem; font-size: clamp(0.95rem, 2.2vw, 1.08rem); }
 
     .search-box { max-width: 560px; margin: 0 auto; position: relative; }
 
@@ -292,6 +292,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      cursor: pointer;
+      border-style: solid;
+      font-family: inherit;
     }
 
     .admin-actions {
@@ -336,7 +339,7 @@
     .modal {
       background: #fff;
       width: 100%;
-      max-width: 650px;
+      max-width: 720px;
       max-height: 90dvh;
       border-radius: 20px;
       overflow: hidden;
@@ -382,6 +385,20 @@
       outline: none;
     }
 
+    .file-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+    }
+
+    .pdf-frame {
+      width: 100%;
+      height: 420px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 0.9rem;
+    }
+
     .submit-btn {
       width: 100%;
       padding: 0.85rem;
@@ -400,6 +417,7 @@
     @media (max-width: 768px) {
       nav.desktop-nav { display: none; }
       .menu-toggle { display: flex; }
+      .pdf-frame { height: 300px; }
     }
   </style>
 </head>
@@ -411,32 +429,32 @@
         <div class="brand-icon">📚</div>
         <div class="brand-text">
           <h1>সুফি কিতাবসমূহ</h1>
-          <span>আধ্যাত্মিক গ্রন্থ ও সুফি বইয়ের সংগ্রহ</span>
+          <span>আধ্যাত্মিক গ্রন্থ ও সুফি বইয়ের সংগ্রহ</span>
         </div>
       </a>
 
       <nav class="desktop-nav">
-        <a href="index.html">আউলিয়াগণের জীবনী</a>
+        <a href="index.html">আউলিয়াগণের জীবনী</a>
         <a href="books.html" class="active-link">সুফি কিতাবসমূহ</a>
-        <button class="btn-primary" onclick="openBookForm()">+ নতুন বই যোগ করুন</button>
+        <button class="btn-primary" onclick="openBookForm()">+ নতুন বই / PDF যোগ করুন</button>
       </nav>
 
       <button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="মেনু">☰</button>
     </div>
 
     <div class="mobile-menu" id="mobileMenu">
-      <a href="index.html">আউলিয়াগণের জীবনী</a>
+      <a href="index.html">আউলিয়াগণের জীবনী</a>
       <a href="books.html" style="font-weight:600; color:var(--primary);">সুফি কিতাবসমূহ</a>
-      <button class="btn-primary" onclick="openBookForm(); toggleMobileMenu()">+ নতুন বই যোগ করুন</button>
+      <button class="btn-primary" onclick="openBookForm(); toggleMobileMenu()">+ নতুন বই / PDF যোগ করুন</button>
     </div>
   </header>
 
   <section class="hero">
     <h2>সুফি ও আধ্যাত্মিক কিতাবসমূহ</h2>
-    <p>আউলিয়ায়ে কেরাম ও সুফি সাধকদের রচিত কালজয়ী কিতাবসমূহ সম্পর্কে জানুন, পড়ুন এবং মোবাইল থেকেই নতুন বই সংরক্ষণ করুন।</p>
+    <p>আউলিয়ায়ে কেরাম ও সুফি সাধকদের রচিত কালজয়ী কিতাবসমূহ পড়ুন, এবং যে কেউ চাইলে নতুন বই, PDF ফাইল বা লিংক যুক্ত করতে পারবেন।</p>
     <div class="search-box">
       <span class="search-icon">🔍</span>
-      <input type="text" id="searchInput" placeholder="বইয়ের নাম বা লেখকের নাম লিখুন..." oninput="renderBooks()" />
+      <input type="text" id="searchInput" placeholder="বইয়ের নাম বা লেখকের নাম লিখুন..." oninput="renderBooks()" />
     </div>
   </section>
 
@@ -445,8 +463,9 @@
       <div class="chips">
         <button class="chip active" data-cat="all" onclick="setCategory('all', this)">সকল কিতাব</button>
         <button class="chip" data-cat="তাসাউফ ও আত্মশুদ্ধি" onclick="setCategory('তাসাউফ ও আত্মশুদ্ধি', this)">তাসাউফ ও আত্মশুদ্ধি</button>
-        <button class="chip" data-cat="আউলিয়াগণের জীবনী" onclick="setCategory('আউলিয়াগণের জীবনী', this)">জীবনীগ্রন্থ</button>
+        <button class="chip" data-cat="আউলিয়াগণের জীবনী" onclick="setCategory('আউলিয়াগণের জীবনী', this)">জীবনীগ্রন্থ</button>
         <button class="chip" data-cat="মসনবী ও কাব্য" onclick="setCategory('মসনবী ও কাব্য', this)">মসনবী ও কাব্য</button>
+        <button class="chip" data-cat="অন্যান্য" onclick="setCategory('অন্যান্য', this)">অন্যান্য</button>
       </div>
 
       <div class="manage-bar">
@@ -459,8 +478,8 @@
   </main>
 
   <footer>
-    <p><strong>আউলিয়ায়ে কেরাম — সুফি কিতাব লাইব্রেরি</strong></p>
-    <p style="margin-top:0.35rem;"><a href="index.html" style="color:#fef3c7;">আউলিয়াগণের জীবনী পেজে ফিরে যান</a></p>
+    <p><strong>আউলিয়ায়ে কেরাম — সুফি কিতাব লাইব্রেরি</strong></p>
+    <p style="margin-top:0.35rem;"><a href="index.html" style="color:#fef3c7;">আউলিয়াগণের জীবনী পেজে ফিরে যান</a></p>
   </footer>
 
   <div class="modal-backdrop" id="detailModal" onclick="backdropClose(event, 'detailModal')">
@@ -481,11 +500,11 @@
   </div>
 
   <div class="modal-backdrop" id="formModal" onclick="backdropClose(event, 'formModal')">
-    <div class="modal" style="max-width: 550px;">
+    <div class="modal" style="max-width: 560px;">
       <div class="modal-header">
         <div>
-          <h3 id="formHeading">নতুন সুফি বই যোগ করুন</h3>
-          <p style="color:#d1fae5; font-size:0.88rem;">মোবাইল থেকেই বইয়ের তথ্য সেভ ও ম্যানেজ করুন</p>
+          <h3 id="formHeading">নতুন সুফি বই / PDF যোগ করুন</h3>
+          <p style="color:#d1fae5; font-size:0.88rem;">যেকোনো ভিজিটর PDF ফাইল বা লিংক যুক্ত করতে পারবেন</p>
         </div>
         <button class="close-btn" onclick="closeModal('formModal')">✕</button>
       </div>
@@ -493,27 +512,33 @@
         <form onsubmit="saveBook(event)">
           <input type="hidden" id="editId" />
           <div class="form-group">
-            <label>বইয়ের নাম *</label>
+            <label>বই বা ফাইলের নাম *</label>
             <input type="text" id="bTitle" required placeholder="যেমন: কশফুল মাহজুব" />
           </div>
           <div class="form-group">
-            <label>লেখক / আউলিয়ার নাম *</label>
+            <label>লেখক / জমা দানকারীর নাম *</label>
             <input type="text" id="bAuthor" required placeholder="যেমন: হযরত দাতা গঞ্জে বখশ (রহ.)" />
           </div>
           <div class="form-group">
             <label>বিভাগ / ক্যাটাগরি *</label>
             <select id="bCategory">
               <option value="তাসাউফ ও আত্মশুদ্ধি">তাসাউফ ও আত্মশুদ্ধি</option>
-              <option value="আউলিয়াগণের জীবনী">আউলিয়াগণের জীবনী</option>
+              <option value="আউলিয়াগণের জীবনী">আউলিয়াগণের জীবনী</option>
               <option value="মসনবী ও কাব্য">মসনবী ও কাব্য</option>
+              <option value="অন্যান্য">অন্যান্য</option>
             </select>
           </div>
           <div class="form-group">
-            <label>বইয়ের সংক্ষিপ্ত বিবরণ ও শিক্ষা *</label>
-            <textarea id="bDesc" rows="4" required placeholder="বইটিতে কী বিষয় আলোচনা করা হয়েছে লিখুন..."></textarea>
+            <label>সংক্ষিপ্ত বিবরণ বা নোট *</label>
+            <textarea id="bDesc" rows="4" required placeholder="বই বা ফাইলটি সম্পর্কে লিখুন..."></textarea>
           </div>
           <div class="form-group">
-            <label>PDF / অনলাইনে পড়ার লিংক (ঐচ্ছিক)</label>
+            <label>ডিভাইস থেকে PDF ফাইল আপলোড (ঐচ্ছিক)</label>
+            <input type="file" id="bPdfFile" accept="application/pdf,.pdf" />
+            <p class="file-note" id="currentPdfLabel">আপলোড করা PDF এই ব্রাউজারে সেভ থাকবে।</p>
+          </div>
+          <div class="form-group">
+            <label>PDF / অনলাইন লিংক (ঐচ্ছিক)</label>
             <input type="url" id="bLink" placeholder="https://..." />
           </div>
           <button type="submit" class="submit-btn">বই সেভ করুন</button>
@@ -523,16 +548,16 @@
   </div>
 
   <div class="modal-backdrop" id="exportModal" onclick="backdropClose(event, 'exportModal')">
-    <div class="modal" style="max-width: 600px;">
+    <div class="modal" style="max-width: 620px;">
       <div class="modal-header">
         <div>
           <h3>সবার জন্য পাবলিশ (কোড কপি)</h3>
-          <p style="color:#d1fae5; font-size:0.86rem;">আপনার যোগ করা নতুন বইগুলো সবাইকে দেখাতে এই কোড ব্যবহার করুন</p>
+          <p style="color:#d1fae5; font-size:0.86rem;">সব ভিজিটরকে নতুন বই/লিংক দেখাতে এই কোড ব্যবহার করুন</p>
         </div>
         <button class="close-btn" onclick="closeModal('exportModal')">✕</button>
       </div>
       <div class="modal-body">
-        <p style="font-size:0.92rem; margin-bottom:0.75rem;">নিচের কোডটি কপি করে GitHub-এর <code>books.html</code> ফাইলে <code>defaultBooks = [...]</code> অংশে বসিয়ে দিলে সব ভিজিটর আপনার যোগ করা বইগুলো দেখতে পাবেন:</p>
+        <p style="font-size:0.92rem; margin-bottom:0.75rem;">নিচের কোডটি কপি করে GitHub-এর <code>books.html</code> ফাইলে <code>defaultBooks = [...]</code> অংশে বসিয়ে দিন। (নোট: লোকাল PDF ফাইল কোডে থাকে না—সবাইকে দেখাতে PDF-এর public লিংক দিন।)</p>
         <textarea id="exportBox" rows="8" readonly style="width:100%; padding:0.7rem; border-radius:10px; border:1px solid var(--border); font-family:monospace; font-size:0.85rem;"></textarea>
         <button class="submit-btn" style="margin-top:0.8rem;" onclick="copyExportCode()">কোড কপি করুন</button>
       </div>
@@ -546,50 +571,112 @@
         title: "কশফুল মাহজুব (Kashf al-Mahjub)",
         author: "হযরত আলী ইবনে উসমান হুজভীরী / দাতা গঞ্জে বখশ (রহ.)",
         category: "তাসাউফ ও আত্মশুদ্ধি",
-        desc: "ফার্সি ভাষায় রচিত তাসাউফ বা সুফিবাদের অন্যতম প্রাচীন ও প্রামাণ্য গ্রন্থ। এতে সুফি সাধনার মূলনীতি, তাওয়াক্কুল, আদব ও প্রখ্যাত আউলিয়াগণের পরিচয় অত্যন্ত সুন্দরভাবে আলোচিত হয়েছে।",
-        link: ""
+        desc: "ফার্সি ভাষায় রচিত তাসাউফ বা সুফিবাদের অন্যতম প্রাচীন ও প্রামাণ্য গ্রন্থ। এতে সুফি সাধনার মূলনীতি, তাওয়াক্কুল, আদব ও প্রখ্যাত আউলিয়াগণের পরিচয় অত্যন্ত সুন্দরভাবে আলোচিত হয়েছে।",
+        link: "",
+        pdfName: ""
       },
       {
         id: 102,
-        title: "তাযকিরাতুল আউলিয়া",
+        title: "তাযকিরাতুল আউলিয়া",
         author: "হযরত খাজা ফরিদউদ্দিন আত্তার (রহ.)",
-        category: "আউলিয়াগণের জীবনী",
-        desc: "ইসলামের ইতিহাসের শ্রেষ্ঠ আউলিয়া ও সুফি সাধকদের জীবনী ও বাণীর বিশ্ববিখ্যাত সংকলন। বহু মহান ওলীর ত্যাগ ও আধ্যাত্মিক ঘটনা এতে বর্ণিত হয়েছে।",
-        link: ""
+        category: "আউলিয়াগণের জীবনী",
+        desc: "ইসলামের ইতিহাসের শ্রেষ্ঠ আউলিয়া ও সুফি সাধকদের জীবনী ও বাণীর বিশ্ববিখ্যাত সংকলন। বহু মহান ওলীর ত্যাগ ও আধ্যাত্মিক ঘটনা এতে বর্ণিত হয়েছে।",
+        link: "",
+        pdfName: ""
       },
       {
         id: 103,
         title: "ফুতুহুল গাইব (অদৃশ্যের উন্মোচন)",
         author: "হযরত আব্দুল কাদের জিলানী (রহ.)",
         category: "তাসাউফ ও আত্মশুদ্ধি",
-        desc: "বড়পীর হযরত আব্দুল কাদের জিলানী (রহ.)-এর ৭৮টি আধ্যাত্মিক বয়ান ও নসিহতের সংকলন। দুনিয়ার মোহ ত্যাগ, আল্লাহর ওপর ভরসা ও আত্মশুদ্ধির পথ এতে তুলে ধরা হয়েছে।",
-        link: ""
+        desc: "বড়পীর হযরত আব্দুল কাদের জিলানী (রহ.)-এর ৭৮টি আধ্যাত্মিক বয়ান ও নসিহতের সংকলন। দুনিয়ার মোহ ত্যাগ, আল্লাহর ওপর ভরসা ও আত্মশুদ্ধির পথ এতে তুলে ধরা হয়েছে।",
+        link: "",
+        pdfName: ""
       },
       {
         id: 104,
-        title: "গুনিয়াতুত তালেবীন",
+        title: "গুনিয়াতুত তালেবীন",
         author: "হযরত আব্দুল কাদের জিলানী (রহ.)",
         category: "তাসাউফ ও আত্মশুদ্ধি",
-        desc: "শরিয়ত ও তরিকতের সমন্বয়ে রচিত একটি পূর্ণাঙ্গ কিতাব। এতে ইসলামের মৌলিক আকিদা, ইবাদতের আদব ও নৈতিক চরিত্র গঠনের নিয়মাবলী আলোচনা করা হয়েছে।",
-        link: ""
+        desc: "শরিয়ত ও তরিকতের সমন্বয়ে রচিত একটি পূর্ণাঙ্গ কিতাব। এতে ইসলামের মৌলিক আকিদা, ইবাদতের আদব ও নৈতিক চরিত্র গঠনের নিয়মাবলী আলোচনা করা হয়েছে।",
+        link: "",
+        pdfName: ""
       },
       {
         id: 105,
         title: "মসনবী শরীফ",
         author: "মাওলানা জালালউদ্দিন রুমি (রহ.)",
         category: "মসনবী ও কাব্য",
-        desc: "বিশ্বসাহিত্য ও সুফি দর্শনের অন্যতম শ্রেষ্ঠ কাব্যগ্রন্থ। রূপক গল্প ও কবিতার মাধ্যমে স্রষ্টার প্রেম ও মানবতার কল্যাণের গভীর শিক্ষা এতে দেওয়া হয়েছে।",
-        link: ""
+        desc: "বিশ্বসাহিত্য ও সুফি দর্শনের অন্যতম শ্রেষ্ঠ কাব্যগ্রন্থ। রূপক গল্প ও কবিতার মাধ্যমে স্রষ্টার প্রেম ও মানবতার কল্যাণের গভীর শিক্ষা এতে দেওয়া হয়েছে।",
+        link: "",
+        pdfName: ""
       },
       {
         id: 106,
-        title: "কিমিয়ায়ে সাআদাত (সৌভাগ্যের পরশমণি)",
+        title: "কিমিয়ায়ে সাআদাত (সৌভাগ্যের পরশমণি)",
         author: "হযরত ইমাম গাযযালী (রহ.)",
         category: "তাসাউফ ও আত্মশুদ্ধি",
-        desc: "আত্মপরিচয়, আল্লাহর পরিচয় এবং অন্তরের ব্যাধি দূর করে কীভাবে প্রকৃত সৌভাগ্য অর্জন করা যায়—তা এই অমূল্য গ্রন্থে সহজভাবে বর্ণনা করা হয়েছে।",
-        link: ""
+        desc: "আত্মপরিচয়, আল্লাহর পরিচয় এবং অন্তরের ব্যাধি দূর করে কীভাবে প্রকৃত সৌভাগ্য অর্জন করা যায়—তা এই অমূল্য গ্রন্থে সহজভাবে বর্ণনা করা হয়েছে।",
+        link: "",
+        pdfName: ""
       }
     ];
+
+    const DB_NAME = "awliya_pdf_db";
+    const STORE_NAME = "pdfs";
+    let pdfDb = null;
+    let activeBlobUrl = null;
+
+    function openPdfDb() {
+      return new Promise((resolve, reject) => {
+        if (!("indexedDB" in window)) return resolve(null);
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME);
+          }
+        };
+        req.onsuccess = () => {
+          pdfDb = req.result;
+          resolve(pdfDb);
+        };
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function putPdfBlob(id, file) {
+      const db = pdfDb || await openPdfDb();
+      if (!db) return;
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).put(file, String(id));
+        tx.oncomplete = resolve;
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function getPdfBlob(id) {
+      const db = pdfDb || await openPdfDb();
+      if (!db) return null;
+      return new Promise((resolve) => {
+        const tx = db.transaction(STORE_NAME, "readonly");
+        const req = tx.objectStore(STORE_NAME).get(String(id));
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => resolve(null);
+      });
+    }
+
+    async function deletePdfBlob(id) {
+      const db = pdfDb || await openPdfDb();
+      if (!db) return;
+      return new Promise((resolve) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).delete(String(id));
+        tx.oncomplete = resolve;
+        tx.onerror = resolve;
+      });
+    }
 
     let books = JSON.parse(localStorage.getItem("awliya_sufi_books") || "null") || [...defaultBooks];
     let activeCat = "all";
@@ -602,7 +689,18 @@
         .replace(/"/g, "&quot;");
     }
 
-    function persistBooks() { localStorage.setItem("awliya_sufi_books", JSON.stringify(books)); }
+    function isSafeUrl(url) {
+      try {
+        const u = new URL(url);
+        return u.protocol === "https:" || u.protocol === "http:";
+      } catch {
+        return false;
+      }
+    }
+
+    function persistBooks() {
+      localStorage.setItem("awliya_sufi_books", JSON.stringify(books));
+    }
 
     function setCategory(cat, btn) {
       activeCat = cat;
@@ -625,86 +723,152 @@
 
       const list = books.filter(b => {
         const matchCat = activeCat === "all" || b.category === activeCat;
-        const matchQ = !q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q) || b.desc.toLowerCase().includes(q);
+        const matchQ = !q ||
+          b.title.toLowerCase().includes(q) ||
+          b.author.toLowerCase().includes(q) ||
+          b.desc.toLowerCase().includes(q) ||
+          (b.pdfName || "").toLowerCase().includes(q);
         return matchCat && matchQ;
       });
 
       if (list.length === 0) {
-        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:3rem; background:#fff; border-radius:16px; color:var(--muted);">কোনো বই পাওয়া যায়নি।</div>`;
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:3rem; background:#fff; border-radius:16px; color:var(--muted);">কোনো বই পাওয়া যায়নি।</div>`;
         return;
       }
 
-      grid.innerHTML = list.map(b => `
-        <article class="card">
-          <div>
-            <div class="card-top">
-              <span class="badge">${esc(b.category)}</span>
-              <span style="font-size:1.35rem;">📖</span>
+      grid.innerHTML = list.map(b => {
+        const hasLink = b.link && isSafeUrl(b.link);
+        const hasLocalPdf = Boolean(b.pdfName);
+        return `
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="badge">${esc(b.category)}</span>
+                <span style="font-size:1.35rem;">${hasLocalPdf ? "📄" : "📖"}</span>
+              </div>
+              <h3>${esc(b.title)}</h3>
+              <div class="author">✍️ ${esc(b.author)}</div>
+              <p class="desc">${esc(b.desc)}</p>
+              ${hasLocalPdf ? `<p style="font-size:0.82rem; color:var(--primary-dark); margin-bottom:0.7rem;">📎 PDF: ${esc(b.pdfName)}</p>` : ""}
             </div>
-            <h3>${esc(b.title)}</h3>
-            <div class="author">✍️ ${esc(b.author)}</div>
-            <p class="desc">${esc(b.desc)}</p>
-          </div>
-          <div>
-            <div class="card-actions">
-              <button class="btn-read" onclick="openDetails(${b.id})">বিস্তারিত পড়ুন</button>
-              ${b.link ? `<a class="btn-pdf" href="${esc(b.link)}" target="_blank" rel="noopener">PDF / লিংক ↗</a>` : ""}
+            <div>
+              <div class="card-actions">
+                <button class="btn-read" onclick="openDetails(${b.id})">বিস্তারিত পড়ুন</button>
+                ${hasLocalPdf ? `<button class="btn-pdf" onclick="openLocalPdf(${b.id})">PDF খুলুন</button>` : ""}
+                ${hasLink ? `<a class="btn-pdf" href="${esc(b.link)}" target="_blank" rel="noopener">লিংক ↗</a>` : ""}
+              </div>
+              <div class="admin-actions">
+                <button class="btn-edit" onclick="openBookForm(${b.id})">✏️ এডিট</button>
+                <button class="btn-del" onclick="deleteBook(${b.id})">🗑️ ডিলিট</button>
+              </div>
             </div>
-            <div class="admin-actions">
-              <button class="btn-edit" onclick="openBookForm(${b.id})">✏️ এডিট</button>
-              <button class="btn-del" onclick="deleteBook(${b.id})">🗑️ ডিলিট</button>
-            </div>
-          </div>
-        </article>
-      `).join("");
+          </article>
+        `;
+      }).join("");
     }
 
-    function openDetails(id) {
+    async function openLocalPdf(id) {
+      const blob = await getPdfBlob(id);
+      if (!blob) {
+        alert("এই ব্রাউজারে PDF ফাইলটি পাওয়া যায়নি।");
+        return;
+      }
+      if (activeBlobUrl) URL.revokeObjectURL(activeBlobUrl);
+      activeBlobUrl = URL.createObjectURL(blob);
+      window.open(activeBlobUrl, "_blank", "noopener");
+    }
+
+    async function openDetails(id) {
       const b = books.find(x => x.id === id);
       if (!b) return;
       document.getElementById("dTitle").textContent = b.title;
       document.getElementById("dAuthor").textContent = b.author;
       document.getElementById("dCategory").textContent = b.category;
       document.getElementById("dDesc").textContent = b.desc;
-      document.getElementById("dLinkArea").innerHTML = b.link
-        ? `<a class="btn-pdf" style="width:100%;" href="${esc(b.link)}" target="_blank" rel="noopener">বইটি পড়ুন / PDF ডাউনলোড করুন ↗</a>`
-        : `<p style="font-size:0.88rem; color:var(--muted);">এই বইয়ের সাথে কোনো PDF লিংক যুক্ত করা হয়নি।</p>`;
+
+      const area = document.getElementById("dLinkArea");
+      area.innerHTML = "";
+
+      const blob = b.pdfName ? await getPdfBlob(id) : null;
+      if (blob) {
+        if (activeBlobUrl) URL.revokeObjectURL(activeBlobUrl);
+        activeBlobUrl = URL.createObjectURL(blob);
+        area.innerHTML += `
+          <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-bottom:0.6rem;">
+            <a class="btn-pdf" style="flex:1;" href="${activeBlobUrl}" target="_blank" rel="noopener">নতুন ট্যাবে PDF খুলুন ↗</a>
+            <a class="btn-read" style="flex:1;" href="${activeBlobUrl}" download="${esc(b.pdfName)}">PDF ডাউনলোড</a>
+          </div>
+          <iframe class="pdf-frame" src="${activeBlobUrl}" title="${esc(b.title)}"></iframe>
+        `;
+      } else if (b.link && isSafeUrl(b.link)) {
+        area.innerHTML = `<a class="btn-pdf" style="width:100%;" href="${esc(b.link)}" target="_blank" rel="noopener">বইটি পড়ুন / PDF লিংক খুলুন ↗</a>`;
+      } else {
+        area.innerHTML = `<p style="font-size:0.88rem; color:var(--muted);">এই বইয়ের সাথে কোনো PDF ফাইল বা লিংক যুক্ত করা হয়নি।</p>`;
+      }
+
       document.getElementById("detailModal").classList.add("open");
     }
 
     function openBookForm(editId = null) {
       const heading = document.getElementById("formHeading");
+      const fileInput = document.getElementById("bPdfFile");
+      fileInput.value = "";
+
       if (editId) {
         const b = books.find(x => x.id === editId);
         if (!b) return;
-        heading.textContent = "বইয়ের তথ্য পরিবর্তন (Edit)";
+        heading.textContent = "বইয়ের তথ্য পরিবর্তন (Edit)";
         document.getElementById("editId").value = b.id;
         document.getElementById("bTitle").value = b.title;
         document.getElementById("bAuthor").value = b.author;
         document.getElementById("bCategory").value = b.category;
         document.getElementById("bDesc").value = b.desc;
         document.getElementById("bLink").value = b.link || "";
+        document.getElementById("currentPdfLabel").textContent = b.pdfName
+          ? `বর্তমান PDF: ${b.pdfName} (নতুন ফাইল দিলে বদলে যাবে)`
+          : "আপলোড করা PDF এই ব্রাউজারে সেভ থাকবে।";
       } else {
-        heading.textContent = "নতুন সুফি বই যোগ করুন";
+        heading.textContent = "নতুন সুফি বই / PDF যোগ করুন";
         document.getElementById("editId").value = "";
         document.getElementById("bTitle").value = "";
         document.getElementById("bAuthor").value = "";
         document.getElementById("bDesc").value = "";
         document.getElementById("bLink").value = "";
+        document.getElementById("currentPdfLabel").textContent = "আপলোড করা PDF এই ব্রাউজারে সেভ থাকবে।";
       }
       document.getElementById("formModal").classList.add("open");
     }
 
-    function saveBook(e) {
+    async function saveBook(e) {
       e.preventDefault();
       const editId = Number(document.getElementById("editId").value);
+      const id = editId || Date.now();
+      const fileInput = document.getElementById("bPdfFile");
+      const selectedFile = fileInput.files && fileInput.files[0];
+
+      const existing = editId ? books.find(b => b.id === editId) : null;
+      let pdfName = existing ? (existing.pdfName || "") : "";
+
+      if (selectedFile) {
+        if (selectedFile.type !== "application/pdf" && !selectedFile.name.toLowerCase().endsWith(".pdf")) {
+          alert("দয়া করে একটি বৈধ PDF ফাইল নির্বাচন করুন।");
+          return;
+        }
+        await putPdfBlob(id, selectedFile);
+        pdfName = selectedFile.name;
+      }
+
+      const rawLink = document.getElementById("bLink").value.trim();
+      const safeLink = rawLink && isSafeUrl(rawLink) ? rawLink : "";
+
       const entry = {
-        id: editId || Date.now(),
+        id,
         title: document.getElementById("bTitle").value.trim(),
         author: document.getElementById("bAuthor").value.trim(),
         category: document.getElementById("bCategory").value,
         desc: document.getElementById("bDesc").value.trim(),
-        link: document.getElementById("bLink").value.trim()
+        link: safeLink,
+        pdfName
       };
 
       if (editId) {
@@ -718,31 +882,37 @@
       renderBooks();
     }
 
-    function deleteBook(id) {
+    async function deleteBook(id) {
       if (confirm("আপনি কি নিশ্চিতভাবে এই বইটি মুছে ফেলতে চান?")) {
         books = books.filter(b => b.id !== id);
+        await deletePdfBlob(id);
         persistBooks();
         renderBooks();
       }
     }
 
     function openExportModal() {
-      document.getElementById("exportBox").value = "const defaultBooks = " + JSON.stringify(books, null, 2) + ";";
+      const exportable = books.map(({ id, title, author, category, desc, link }) => ({
+        id, title, author, category, desc, link: link || ""
+      }));
+      document.getElementById("exportBox").value = "const defaultBooks = " + JSON.stringify(exportable, null, 2) + ";";
       document.getElementById("exportModal").classList.add("open");
     }
 
     function copyExportCode() {
       const box = document.getElementById("exportBox");
       box.select();
-      navigator.clipboard?.writeText(box.value);
-      alert("কোড কপি হয়েছে!");
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(box.value).catch(() => {});
+      }
+      alert("কোড কপি হয়েছে!");
     }
 
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
     function backdropClose(e, id) { if (e.target.id === id) closeModal(id); }
     function toggleMobileMenu() { document.getElementById("mobileMenu").classList.toggle("open"); }
 
-    renderBooks();
+    openPdfDb().finally(renderBooks);
   </script>
 </body>
 </html>
